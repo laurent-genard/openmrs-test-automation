@@ -2,9 +2,10 @@ package org.example.openmrs.hooks.ui;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
 import org.example.automation.driver.WebDriverContext;
-import org.example.openmrs.flows.ui.UiLoginFlow;
 import org.example.openmrs.flows.ui.CredentialValidity;
+import org.example.openmrs.flows.ui.UiLoginFlow;
 
 public class UiHooks {
 
@@ -30,7 +31,15 @@ public class UiHooks {
     }
 
     @After(order = 0)
-    public void teardownBrowser() {
+    public void teardownBrowser(Scenario scenario) {
+        if (scenario.isFailed()) {
+            scenario.attach(
+                    webDriverContext.takeScreenshot(),
+                    "image/png",
+                    "Failure screenshot"
+            );
+        }
+
         webDriverContext.quitDriver();
     }
 }

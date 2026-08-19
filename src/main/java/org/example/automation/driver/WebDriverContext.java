@@ -1,5 +1,7 @@
 package org.example.automation.driver;
 
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.springframework.stereotype.Component;
 
@@ -24,6 +26,10 @@ public class WebDriverContext {
         }
 
         return driver;
+    }
+
+    public byte[] takeScreenshot() {
+        return ((TakesScreenshot) getDriver()).getScreenshotAs(OutputType.BYTES);
     }
 
     public void quitDriver() {
