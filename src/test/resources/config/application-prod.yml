@@ -1,0 +1,5 @@
+ui:
+  base-url: "https://demo.openmrs.org/openmrs/login.htm"
+
+api:
+  base-url: "https://demo.openmrs.org/openmrs"

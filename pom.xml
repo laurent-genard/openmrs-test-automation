@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+            http://maven.apache.org/POM/4.0.0
+            https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ================================================================ -->
+    <!-- Parent                                                           -->
+    <!-- ================================================================ -->
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.0</version>
+        <relativePath/>
+    </parent>
+
+
+    <!-- ================================================================ -->
+    <!-- Project                                                          -->
+    <!-- ================================================================ -->
+
+    <groupId>org.example</groupId>
+    <artifactId>OpenMrsTestAutomation</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <name>OpenMRS Test Automation</name>
+
+    <description>
+        Test automation framework for OpenMRS using
+        Java, Spring Boot, Selenium, REST Assured, Cucumber and TestNG.
+    </description>
+
+
+    <!-- ================================================================ -->
+    <!-- Properties                                                       -->
+    <!-- ================================================================ -->
+
+    <properties>
+
+        <!-- Java -->
+        <java.version>25</java.version>
+
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Dependency BOMs -->
+        <cucumber.version>7.34.4</cucumber.version>
+        <rest-assured.version>6.0.0</rest-assured.version>
+
+        <!-- Selenium -->
+        <selenium.version>4.45.0</selenium.version>
+
+        <!-- Maven plugins -->
+        <maven.compiler.version>3.15.0</maven.compiler.version>
+        <maven.surefire.version>3.5.5</maven.surefire.version>
+
+        <!-- Test execution -->
+        <test.parallel.thread-count>4</test.parallel.thread-count>
+
+    </properties>
+
+
+    <!-- ================================================================ -->
+    <!-- Dependency Management                                            -->
+    <!-- ================================================================ -->
+
+    <dependencyManagement>
+
+        <dependencies>
+
+            <!--
+                Cucumber BOM
+
+                Keeps all Cucumber modules on a compatible version.
+            -->
+            <dependency>
+                <groupId>io.cucumber</groupId>
+                <artifactId>cucumber-bom</artifactId>
+                <version>${cucumber.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+
+            <!--
+                REST Assured BOM
+
+                Keeps REST Assured and its related modules aligned.
+            -->
+            <dependency>
+                <groupId>io.rest-assured</groupId>
+                <artifactId>rest-assured-bom</artifactId>
+                <version>${rest-assured.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+
+    </dependencyManagement>
+
+
+    <!-- ================================================================ -->
+    <!-- Dependencies                                                     -->
+    <!-- ================================================================ -->
+
+    <dependencies>
+
+
+        <!-- ============================================================ -->
+        <!-- Automation Framework                                        -->
+        <!--                                                             -->
+        <!-- Dependencies in this section are available to src/main/java. -->
+        <!-- ============================================================ -->
+
+
+        <!-- ============================================================ -->
+        <!-- Spring Boot                                                  -->
+        <!-- ============================================================ -->
+
+        <!--
+            Spring Boot is part of the reusable automation framework.
+
+            Provides:
+            - dependency injection
+            - application context
+            - configuration properties
+            - application.yml support
+            - logging
+
+            Compile scope is intentional because Spring components live
+            under src/main/java.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            Generates metadata for @ConfigurationProperties.
+
+            This improves IDE completion and documentation for properties
+            defined in application.yml.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+
+        <!-- ============================================================ -->
+        <!-- Selenium                                                     -->
+        <!-- ============================================================ -->
+
+        <!--
+            Selenium belongs to the reusable framework because:
+            - WebDriver infrastructure
+            - driver factories
+            - browser configuration
+            - Page Objects
+
+            live under src/main/java.
+
+            Selenium Manager is included through Selenium and handles
+            ChromeDriver, GeckoDriver and EdgeDriver resolution.
+        -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+
+
+        <!-- ============================================================ -->
+        <!-- REST Assured                                                 -->
+        <!-- ============================================================ -->
+
+        <!--
+            REST Assured belongs to the reusable framework because API
+            clients/support can live under src/main/java.
+        -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+        </dependency>
+
+
+        <!-- ============================================================ -->
+        <!-- Executable Specifications                                    -->
+        <!--                                                             -->
+        <!-- Dependencies below are available only to src/test/java.      -->
+        <!-- ============================================================ -->
+
+
+        <!-- ============================================================ -->
+        <!-- Cucumber                                                     -->
+        <!-- ============================================================ -->
+
+        <!--
+            Cucumber step definitions and hooks.
+        -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!--
+            Cucumber execution through TestNG.
+        -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!--
+            Integration between Cucumber object creation and the
+            Spring application context.
+
+            Used by the Cucumber/Spring bootstrap configuration under
+            src/test/java.
+        -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-spring</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+
+    <!-- ================================================================ -->
+    <!-- Build                                                            -->
+    <!-- ================================================================ -->
+
+    <build>
+
+        <plugins>
+
+
+            <!-- ======================================================== -->
+            <!-- Java Compiler                                           -->
+            <!-- ======================================================== -->
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.version}</version>
+
+                <configuration>
+
+                    <!-- Compile against Java 25 -->
+                    <release>${java.version}</release>
+
+                    <!--
+                        Preserve method/constructor parameter names.
+
+                        Useful for Spring reflection and generally useful
+                        for framework diagnostics.
+                    -->
+                    <parameters>true</parameters>
+
+                </configuration>
+
+            </plugin>
+
+
+            <!-- ======================================================== -->
+            <!-- Test Execution                                          -->
+            <!-- ======================================================== -->
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven.surefire.version}</version>
+
+                <configuration>
+
+                    <!--
+                        IMPORTANT:
+
+                        Surefire itself does NOT control Cucumber scenario
+                        parallelism.
+
+                        Cucumber scenarios will be supplied by the TestNG
+                        runner using:
+
+                            @DataProvider(parallel = true)
+
+                        This avoids having two independent parallelization
+                        mechanisms competing with each other.
+                    -->
+
+                    <properties>
+
+                        <!--
+                            Number of TestNG DataProvider worker threads.
+
+                            This determines the maximum number of Cucumber
+                            scenarios that can execute concurrently.
+                        -->
+                        <property>
+                            <name>dataproviderthreadcount</name>
+                            <value>${test.parallel.thread-count}</value>
+                        </property>
+
+                    </properties>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>

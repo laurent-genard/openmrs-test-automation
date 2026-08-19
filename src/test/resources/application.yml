@@ -1,0 +1,27 @@
+spring:
+  profiles:
+    active: ${TEST_ENV:prod}
+  config:
+    import:
+      - classpath:config/application-${spring.profiles.active}.yml
+      - optional:classpath:config/credentials-${spring.profiles.active}.properties
+
+ui:
+  username: ${OPENMRS_UI_USERNAME}
+  password: ${OPENMRS_UI_PASSWORD}
+
+api:
+  username: ${OPENMRS_API_USERNAME}
+  password: ${OPENMRS_API_PASSWORD}
+
+test:
+  webdriver:
+    browser: chrome
+    headless: false
+    page-load-timeout: 30s
+    script-timeout: 30s
+    explicit-wait-timeout: 10s
+    polling-interval: 200ms
+    window:
+      width: 1920
+      height: 1080

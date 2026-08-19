@@ -1,0 +1,64 @@
+### Maven ###
+target/
+
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+
+
+### VS Code ###
+.vscode/
+
+
+### OpenMRS test credentials ###
+src/test/resources/config/credentials-*.properties
+
+# Keep the credentials template under version control
+!src/test/resources/config/credentials-example.properties
+
+
+### Logs ###
+*.log
+
+
+### Temporary files ###
+*.tmp
+*.temp
+*.swp
+*~
+
+
+### Operating System ###
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
