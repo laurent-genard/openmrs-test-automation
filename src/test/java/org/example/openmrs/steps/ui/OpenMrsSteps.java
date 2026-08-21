@@ -15,6 +15,13 @@ public class OpenMrsSteps {
         this.openMrsPage = openMrsPage;
     }
 
+    @Then("the message {string} should be displayed")
+    public void theMessageShouldBeDisplayed(String expectedMessage) {
+        assertThat(openMrsPage.getMessage())
+                .as("Displayed message")
+                .isEqualTo(expectedMessage);
+    }
+
     @Then("the error message {string} should be displayed")
     public void theErrorMessageShouldBeDisplayed(String expectedMessage) {
         assertThat(openMrsPage.getErrorMessage())

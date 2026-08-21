@@ -27,7 +27,7 @@ public class UiHooks {
 
     @Before(value = "@requiresUiLogin", order = 1)
     public void login() {
-        uiLoginFlow.login(CredentialValidity.VALID);
+        uiLoginFlow.loginFromLoginPage(CredentialValidity.VALID);
     }
 
     @After(order = 0)

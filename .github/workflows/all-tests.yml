@@ -1,4 +1,4 @@
-name: UI Tests
+name: Tests
 
 on:
   push:
@@ -9,11 +9,13 @@ on:
       - main
 
 jobs:
-  ui-tests:
-    name: OpenMRS UI Tests
+  tests:
+    name: OpenMRS Tests
     runs-on: ubuntu-latest
 
     env:
+      OPENMRS_API_USERNAME: ${{ secrets.OPENMRS_API_USERNAME }}
+      OPENMRS_API_PASSWORD: ${{ secrets.OPENMRS_API_PASSWORD }}
       OPENMRS_UI_USERNAME: ${{ secrets.OPENMRS_UI_USERNAME }}
       OPENMRS_UI_PASSWORD: ${{ secrets.OPENMRS_UI_PASSWORD }}
       TEST_WEBDRIVER_HEADLESS: true
@@ -29,15 +31,15 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Run UI tests
-        run: mvn clean test -Dtest=UiTest
+      - name: Run tests
+        run: mvn clean test -Dtest=AllTests
 
       - name: Upload Cucumber report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-ui-report
-          path: target/cucumber-ui-report.html
+          name: cucumber-report
+          path: target/cucumber-reports/all-tests.html
           if-no-files-found: warn
 
       - name: Upload Surefire reports

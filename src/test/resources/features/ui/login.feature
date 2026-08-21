@@ -4,7 +4,7 @@ Feature: User authentication
   So that I can access the functionality available to me
 
   Background:
-    Given I am on the OpenMRS login page
+    Given I am on the login page
 
   @smoke
   Scenario: Login with valid credentials

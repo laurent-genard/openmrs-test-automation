@@ -3,8 +3,8 @@ package org.example.openmrs.steps.ui;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.example.openmrs.flows.ui.UiLoginFlow;
 import org.example.openmrs.flows.ui.CredentialValidity;
+import org.example.openmrs.flows.ui.UiLoginFlow;
 import org.example.openmrs.pages.HomePage;
 import org.example.openmrs.pages.LoginPage;
 
@@ -26,8 +26,8 @@ public class LoginSteps {
         this.uiLoginFlow = uiLoginFlow;
     }
 
-    @Given("I am on the OpenMRS login page")
-    public void iAmOnTheOpenMrsLoginPage() {
+    @Given("I am on the login page")
+    public void iAmOnTheLoginPage() {
         loginPage.open();
     }
 

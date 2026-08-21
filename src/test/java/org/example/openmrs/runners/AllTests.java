@@ -5,14 +5,14 @@ import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
-        features = "classpath:features/api/",
+        features = "classpath:features/",
         glue = {
-                "org.example.openmrs.config",
-                "org.example.openmrs.steps.api",
-                "org.example.openmrs.hooks.api"},
-        tags = "",
-        plugin = {"pretty", "html:target/cucumber-api-report.html"})
-public class ApiTest extends AbstractTestNGCucumberTests {
+                "org.example.openmrs"},
+        plugin = {
+                "pretty",
+                "html:target/cucumber-reports/all-tests.html",
+                "json:target/cucumber-reports/all-tests.json"})
+public class AllTests extends AbstractTestNGCucumberTests {
     @Override
     @DataProvider(parallel = true)
     public Object[][] scenarios() {

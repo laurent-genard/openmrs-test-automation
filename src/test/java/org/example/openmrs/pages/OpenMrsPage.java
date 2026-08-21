@@ -16,6 +16,10 @@ public class OpenMrsPage extends BasePage {
         super(webDriverContext, waiter);
     }
 
+    public String getMessage() {
+        return findVisible(OpenMrsPageLocators.message()).getText();
+    }
+
     public String getErrorMessage() {
         return findVisible(OpenMrsPageLocators.errorMessage()).getText();
     }

@@ -21,6 +21,11 @@ public class UiLoginFlow {
         this.uiProperties = uiProperties;
     }
 
+    public void loginFromLoginPage(CredentialValidity validity) {
+        loginPage.open();
+        login(validity);
+    }
+
     public void login(CredentialValidity validity) {
         switch (validity) {
             case VALID -> loginPage.login(

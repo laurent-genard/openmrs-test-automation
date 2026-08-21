@@ -1,0 +1,22 @@
+{
+  "identifiers": [
+    {
+      "identifier": "{{GENERATED_OPENMRS_ID}}",
+      "identifierType": "{{OPENMRS_ID_TYPE_UUID}}",
+      "preferred": true
+    }
+  ],
+  "person": {
+    "gender": "M",
+    "birthdate": "2000-01-01T00:00:00.000+0000",
+    "birthdateEstimated": false,
+    "dead": false,
+    "names": [
+      {
+        "givenName": "GnApiTest",
+        "middleName": "MnApiTest",
+        "familyName": "FnApiTest"
+      }
+    ]
+  }
+}

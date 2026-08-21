@@ -2,7 +2,9 @@ package org.example.openmrs.pages.locators;
 
 import org.openqa.selenium.By;
 
-public class LoginPageLocators {
+public final class LoginPageLocators {
+
+    private LoginPageLocators() {}
 
     public static By usernameInput() {
         return By.cssSelector("input#username");

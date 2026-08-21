@@ -6,10 +6,14 @@ import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
         features = "classpath:features/",
-        glue = {""},
+        glue = {
+                "org.example.openmrs"},
         tags = "@smoke",
-        plugin = {"pretty", "html:target/cucumber-smoke-report.html"})
-public class SmokeTest extends AbstractTestNGCucumberTests {
+        plugin = {
+                "pretty",
+                "html:target/cucumber-reports/smoke-tests.html",
+                "json:target/cucumber-reports/smoke-tests.json"})
+public class SmokeTests extends AbstractTestNGCucumberTests {
     @Override
     @DataProvider(parallel = true)
     public Object[][] scenarios() {
